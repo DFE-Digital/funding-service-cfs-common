@@ -1,20 +1,148 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# funding-service-cfs-common
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+Shared libraries, models, utilities, and cross-cutting components used across the Calculate Funding Service (CFS) platform.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Overview
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+Calculate Funding Common provides reusable functionality that is consumed by multiple Calculate Funding services and applications. The repository promotes consistency, reduces duplication, and provides a central location for common domain models and infrastructure components.
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://www.visualstudio.com/en-us/docs/git/create-a-readme). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+Key areas include:
+
+- Shared domain models
+- Common interfaces and contracts
+- Utility libraries
+- Configuration helpers
+- Logging components
+- Exception handling
+- API client abstractions
+- Authentication and security helpers
+- Serialization and validation utilities
+
+## Purpose
+
+This repository serves as a foundational dependency for CFS services including:
+
+- Frontend applications
+- API services
+- Background processors
+- Publishing services
+- Data migration tools
+- Calculation services
+
+By maintaining common functionality in a single repository, services can share standards and behaviours while reducing maintenance overhead.
+
+## Technology Stack
+
+- .NET
+- C#
+- .NET Class Libraries
+- NuGet Package Management
+- GitHub Actions
+- SonarQube
+
+## Repository Structure
+
+```text
+CalculateFunding-Common/
+│
+├── CalculateFunding.Common/
+├── CalculateFunding.Common.ApiClient/
+├── CalculateFunding.Common.Models/
+├── CalculateFunding.Common.Interfaces/
+├── CalculateFunding.Common.Utility/
+├── CalculateFunding.Common.Tests/
+└── docs/
+```
+
+## Getting Started
+
+### Prerequisites
+
+- .NET SDK (see global.json)
+- Visual Studio 2022 / VS Code / Rider
+
+### Clone Repository
+
+```bash
+git clone https://github.com/DFE-Digital/funding-service-cfs-common.git
+cd funding-service-cfs-common
+```
+
+### Restore Dependencies
+
+```bash
+dotnet restore
+```
+
+### Build
+
+```bash
+dotnet build
+```
+
+### Run Tests
+
+```bash
+dotnet test
+```
+
+## Consuming the Library
+
+Projects should reference the relevant common packages via project references or published NuGet packages.
+
+Example:
+
+```xml
+<ProjectReference Include="..\CalculateFunding.Common\CalculateFunding.Common.csproj" />
+```
+
+## Development Guidelines
+
+When adding shared functionality:
+
+- Ensure it is applicable across multiple services
+- Avoid introducing service-specific business logic
+- Maintain backward compatibility where possible
+- Include unit tests
+- Update documentation
+
+## Testing
+
+Run all tests:
+
+```bash
+dotnet test
+```
+
+Generate test results:
+
+```bash
+dotnet test --logger trx
+```
+
+## CI/CD
+
+GitHub Actions pipelines perform:
+
+1. Build
+2. Unit Tests
+3. Code Quality Analysis
+4. Security Scanning
+5. Package Publication
+
+
+## Contributing
+
+Before submitting a Pull Request:
+
+- Ensure all tests pass
+- Follow coding standards
+- Include documentation updates
+- Assess impact on dependent services
+
+## Ownership
+
+Department for Education (DfE)
+
+Funding & Grants Service
+``
