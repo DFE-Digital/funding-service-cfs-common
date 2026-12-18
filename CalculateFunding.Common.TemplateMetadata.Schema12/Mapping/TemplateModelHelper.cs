@@ -15,6 +15,7 @@ namespace CalculateFunding.Common.TemplateMetadata.Schema12.Mapping
             return new Calculation
             {
                 Name = source.Name,
+                ExternalCalculationName = source.ExternalCalculationName,
                 ValueFormat = source.ValueFormat.AsMatchingEnum<CalculationValueFormat>(),
                 AggregationType = source.AggregationType.AsMatchingEnum<AggregationType>(),
                 Type = source.Type.AsMatchingEnum<CalculationType>(),
@@ -55,6 +56,7 @@ namespace CalculateFunding.Common.TemplateMetadata.Schema12.Mapping
             return new FundingLine
             {
                 Name = source.Name,
+                ExternalFundingLineName = source.ExternalFundingLineName,
                 TemplateLineId = source.TemplateLineId,
                 FundingLineCode = source.FundingLineCode,
                 Type = source.Type.AsMatchingEnum<FundingLineType>(),
